@@ -6,8 +6,12 @@ import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import Root from './Root.jsx';
 import Home from './Layout/Home/Home.jsx';
-import Register from './Authantication/Register.jsx';
+import Register from './Authantication/BuyerRegister.jsx';
 import Login from './Authantication/Login.jsx';
+import BuyerRegister from './Authantication/BuyerRegister.jsx';
+import SellerRegister from './Authantication/SellerRegister.jsx';
+import AdminRegister from './Authantication/AdminRegister.jsx';
+import AuthProvider from './Auth/AuthProvider.jsx';
 
 
 const router = createBrowserRouter([
@@ -20,8 +24,16 @@ const router = createBrowserRouter([
       Component:Home
     },
     {
-      path:"/register",
-      Component:Register
+      path:"/buyer-register",
+      Component:BuyerRegister
+    },
+    {
+      path:"/seller-register",
+      Component:SellerRegister
+    },
+    {
+      path:"/admin-register",
+      Component:AdminRegister
     },
     {
       path:"/login",
@@ -33,6 +45,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-   <RouterProvider router={router} />,
+   <AuthProvider>
+    <RouterProvider router={router} />,
+   </AuthProvider>
   </StrictMode>,
 )
