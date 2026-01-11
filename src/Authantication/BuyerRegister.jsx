@@ -1,11 +1,11 @@
 import React from 'react';
-import { User, Mail, Lock, ArrowRight, Phone, Car } from 'lucide-react';
+import { User, Mail, Lock, ArrowRight, Phone, Car, Image as ImageIcon } from 'lucide-react';
 import { Link } from 'react-router';
 import { useForm } from "react-hook-form";
 import UseAuth from '../Auth/UseAuth';
 
 const BuyerRegister = () => {
-    const {handleRegister}= UseAuth();
+    const { handleRegister, insertInfo, setUser } = UseAuth();
     // 1. Initialize useForm
     const {
         register,
@@ -18,16 +18,23 @@ const BuyerRegister = () => {
         // Tagging as 'buyer' for your single-sheet database logic as requested
         const submissionData = { ...data, role: 'buyer' };
         console.log("Buyer Form Data:", submissionData);
-        const email = submissionData.email;
-        const password = submissionData.password; 
-        handleRegister(email,password)
-        .then((res)=> {
-            console.log(res.user);
-            alert("register done")
-        })
-        .catch((err)=> {
-            console.error(err);
-        })
+        const { email, password, fullName, profileImage } = submissionData;
+        
+        handleRegister(email, password)
+            .then((res) => {
+                insertInfo({ displayName: fullName, photoURL: profileImage })
+                    .then(() => {
+                        console.log("User profile updated successfully");
+                    })
+                    .catch((error) => {
+                        console.error("Error updating profile:", error);
+                    });
+                setUser(res.user);
+                alert("Registration successful");
+            })
+            .catch((err) => {
+                console.error(err);
+            });
     };
 
     return (
@@ -81,6 +88,21 @@ const BuyerRegister = () => {
                                 />
                             </div>
                             {errors.fullName && <p className="text-red-500 text-[9px] mt-1 uppercase tracking-wider">{errors.fullName.message}</p>}
+                        </div>
+
+                        {/* Profile Image Input */}
+                        <div className="space-y-1.5">
+                            <label className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest ml-1">Profile Picture</label>
+                            <div className="relative">
+                                <ImageIcon className="absolute left-3 top-3.5 text-neutral-600 w-4 h-4" />
+                                <input 
+                                    type="url" 
+                                    placeholder="https://example.com/profile.jpg"
+                                    {...register("profileImage", { required: "Profile image is required" })}
+                                    className={`w-full bg-black/20 border ${errors.profileImage ? 'border-red-500' : 'border-white/10'} text-white text-xs pl-10 pr-4 py-3 rounded-lg focus:outline-none focus:border-lux-gold transition-all placeholder:text-neutral-700`}
+                                />
+                            </div>
+                            {errors.profileImage && <p className="text-red-500 text-[9px] mt-1 uppercase tracking-wider">{errors.profileImage.message}</p>}
                         </div>
 
                         {/* Phone Number Input */}

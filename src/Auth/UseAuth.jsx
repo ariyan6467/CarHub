@@ -9,6 +9,8 @@ const UseAuth = () => {
         user:null,
         setUser:() => {},
         handleRegister: () => {},
+        insertInfo: () => {},
+        handleSignOut:()=> {},
     };
 };
 

@@ -12,6 +12,7 @@ import BuyerRegister from './Authantication/BuyerRegister.jsx';
 import SellerRegister from './Authantication/SellerRegister.jsx';
 import AdminRegister from './Authantication/AdminRegister.jsx';
 import AuthProvider from './Auth/AuthProvider.jsx';
+import MainDashboard from './Layout/Dashboard/MainDashboard.jsx';
 
 
 const router = createBrowserRouter([
@@ -41,6 +42,10 @@ const router = createBrowserRouter([
     }
    ]
   },
+  {
+    path:"/dashboard",
+    Component:MainDashboard,
+  }
 ]);
 
 createRoot(document.getElementById('root')).render(
