@@ -1,0 +1,51 @@
+/* Custom Utility Classes for Black Theme */
+.bg-lux-panel {
+  background-color: #121212 !important;
+}
+
+.text-lux-gold {
+  color: #D4AF37 !important;
+}
+
+.bg-lux-gold {
+  background-color: #D4AF37 !important;
+}
+
+.border-lux-gold {
+  border-color: #D4AF37 !important;
+}
+
+.hover\:border-lux-gold:hover {
+  border-color: #D4AF37 !important;
+}
+
+.hover\:text-lux-gold:hover {
+  color: #D4AF37 !important;
+}
+
+.hover\:bg-lux-gold:hover {
+  background-color: #D4AF37 !important;
+}
+
+.hover\:text-lux-black:hover {
+  color: #050505 !important;
+}
+
+/* Custom Range Input Styling */
+.lux-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #D4AF37;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.lux-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #D4AF37;
+  cursor: pointer;
+  border-radius: 50%;
+}
